@@ -236,19 +236,27 @@
   @media (max-width:520px){.step,.certs li{grid-template-columns:1fr;gap:4px}}
 
   /* ---------- Project card + details dialog ---------- */
-  .proj-grid{display:grid;grid-template-columns:1fr;gap:22px;max-width:760px}
-  .proj-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
-  .proj-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 40%,var(--line));box-shadow:var(--shadow)}
+  .proj-grid{max-width:860px}
+  .proj-card{display:grid;grid-template-columns:260px 1fr;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+  .proj-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:var(--shadow)}
   .proj-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-  .proj-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-  .proj-top .project-kicker{margin:0}
-  .proj-open{font-size:.78rem;color:var(--accent)}
-  .proj-card .project-title{margin:12px 0 10px;font-size:clamp(2.2rem,4vw,2.8rem)}
-  .proj-sum{color:var(--muted);margin:0 0 14px}
-  .proj-card .pts{margin-bottom:20px}
-  .proj-card .chips{margin-top:auto}
-  .proj-links{margin-top:22px}
-  .proj-links .btn svg{pointer-events:none}
+  .proj-thumb{overflow:hidden;background:var(--surface-2);min-height:150px}
+  .proj-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top;transition:transform .6s ease}
+  .proj-card:hover .proj-thumb img{transform:scale(1.06)}
+  .proj-info{padding:20px 24px;display:flex;flex-direction:column;min-width:0}
+  .proj-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .proj-top .project-kicker{margin:0;font-size:.7rem}
+  .proj-open{font-size:.72rem;color:var(--accent)}
+  .proj-title{font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:1.7rem;line-height:1.1;margin:8px 0 6px}
+  .proj-sum{color:var(--muted);margin:0 0 12px;font-size:.93rem}
+  .proj-feats{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .proj-feats li{font-size:.78rem;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+  .proj-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line)}
+  .proj-stack{font-size:.68rem;color:var(--faint)}
+  .proj-links{display:flex;gap:16px}
+  .proj-links a{font-size:.85rem;font-weight:600;color:var(--accent)}
+  .proj-links a:hover{text-decoration:underline}
+  @media (max-width:640px){.proj-card{grid-template-columns:1fr}.proj-thumb{min-height:0;aspect-ratio:16/9}}
   .proj-dialog{width:min(920px,calc(100% - 28px));max-height:calc(100vh - 40px);padding:0;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--text);box-shadow:var(--shadow)}
   .proj-dialog::backdrop{background:rgba(5,8,20,.62);backdrop-filter:blur(4px)}
   .proj-dialog[open]{animation:pdIn .3s ease}
@@ -258,7 +266,7 @@
   .pd-wrap .pts{margin:18px 0 24px}
   .pd-close{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:1.4rem;line-height:1;cursor:pointer}
   .pd-close:hover{border-color:var(--accent)}
-  @media (max-width:560px){.pd-wrap{padding:24px}.proj-card{padding:22px}}
+  @media (max-width:560px){.pd-wrap{padding:24px}}
 
   /* ---------- Motion ---------- */
   @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -432,21 +440,26 @@
       </div>
       <div class="proj-grid">
         <article class="proj-card" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="projDialog">
-          <div class="proj-top">
-            <p class="project-kicker mono">Progressive web app · Privacy-first</p>
-            <span class="proj-open mono">View details →</span>
-          </div>
-          <h3 class="project-title">LifeVault</h3>
-          <p class="proj-sum">A browser-only tracker for expiring documents: reminders, encrypted scans, and no server.</p>
-          <ul class="pts">
-            <li>Encrypted on the device with a PIN (PBKDF2 + AES-GCM)</li>
-            <li>Expiry reminders and .ics calendar export</li>
-            <li>Offline PWA with encrypted backups</li>
-          </ul>
-          <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Vanilla JS</span><span class="chip">IndexedDB</span><span class="chip">Web Crypto</span><span class="chip">Service Worker</span></div>
-          <div class="cta proj-links">
-            <a class="btn primary" href="https://farhana8989.github.io/lifevault/" target="_blank" rel="noopener" data-stop><svg class="ic"><use href="#i-globe"/></svg>Live demo</a>
-            <a class="btn" href="https://github.com/Farhana8989/lifevault" target="_blank" rel="noopener" data-stop><svg class="ic"><use href="#i-code"/></svg>Source code</a>
+          <div class="proj-thumb"><img src="assets/lifevault/desktop-dashboard.jpg" alt="LifeVault dashboard" loading="lazy" width="1229" height="584"></div>
+          <div class="proj-info">
+            <div class="proj-top">
+              <span class="project-kicker mono">Progressive web app</span>
+              <span class="proj-open mono">Details →</span>
+            </div>
+            <h3 class="proj-title">LifeVault</h3>
+            <p class="proj-sum">An expiry tracker for personal documents. Encrypted on the device, no server.</p>
+            <ul class="proj-feats">
+              <li>PIN-encrypted scans</li>
+              <li>Renewal reminders</li>
+              <li>Offline with backups</li>
+            </ul>
+            <div class="proj-foot">
+              <span class="proj-stack mono">HTML · CSS · JS · IndexedDB · Web Crypto</span>
+              <div class="proj-links">
+                <a href="https://farhana8989.github.io/lifevault/" target="_blank" rel="noopener" data-stop>Live demo ↗</a>
+                <a href="https://github.com/Farhana8989/lifevault" target="_blank" rel="noopener" data-stop>Code</a>
+              </div>
+            </div>
           </div>
         </article>
       </div>
