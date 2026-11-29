@@ -16,7 +16,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&family=Instrument+Serif&display=swap" rel="stylesheet">
 <style>
   /* ---------- Theme tokens (dark is default) ---------- */
   :root, :root[data-theme="dark"]{
@@ -58,7 +58,6 @@
 
   /* ---------- Hero ---------- */
   .hero{position:relative;overflow:hidden;padding:96px 0 84px;border-bottom:1px solid var(--line)}
-  .hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5}
   .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(800px 380px at 15% 10%,var(--accent-soft),transparent 70%)}
   .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.45fr .85fr;gap:48px;align-items:center}
   .hero .wrap>*{min-width:0}
@@ -166,6 +165,24 @@
   footer .social a:hover{color:var(--text);border-color:var(--accent)}
 
   h1,h2,h3,p,li{overflow-wrap:break-word}
+  h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+
+  /* ---------- Projects ---------- */
+  .project{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:36px;box-shadow:var(--shadow)}
+  .project>*{min-width:0}
+  .project-kicker{font-size:.78rem;letter-spacing:.8px;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+  .project-title{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(2.6rem,5vw,3.4rem);line-height:1;margin:0 0 14px}
+  .project-copy>p{color:var(--muted);margin:0 0 16px}
+  .pts{list-style:none;margin:0 0 18px;padding:0;color:var(--muted)}
+  .pts li{position:relative;padding-left:20px;margin:8px 0}
+  .pts li::before{content:"";position:absolute;left:2px;top:.68em;width:7px;height:7px;border-radius:2px;background:var(--accent)}
+  .project-links{margin-top:24px}
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .shots figure{margin:0}
+  .shots .wide{grid-column:1/-1}
+  .shots img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+  .shots figcaption{font-size:.8rem;color:var(--faint);margin-top:7px}
+  @media (max-width:860px){.project{grid-template-columns:1fr;padding:24px}}
   .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}*{transition:none!important}}
@@ -200,6 +217,7 @@
     <nav class="links" aria-label="Main">
       <a href="#about" class="hide-sm">About</a>
       <a href="#research">Research</a>
+      <a href="#projects" class="hide-sm">Projects</a>
       <a href="#skills" class="hide-sm">Skills</a>
       <a href="#experience" class="hide-sm">Experience</a>
       <a href="#contact">Contact</a>
@@ -216,7 +234,6 @@
 <main id="top">
   <!-- ===== HERO ===== -->
   <div class="hero">
-    <canvas id="net" aria-hidden="true"></canvas>
     <div class="wrap">
       <div>
         <span class="status"><span class="dot"></span>Available for ML, data &amp; AI roles · Remote</span>
@@ -233,7 +250,7 @@
       <aside class="profile" aria-label="Profile summary">
         <div class="profile-top">
           <div class="avatar">FA</div>
-          <div><b>Farhana Akter</b><span>Aspiring ML Engineer</span></div>
+          <div><b>Farhana Akter</b><span>Machine Learning Engineer</span></div>
         </div>
         <div class="kv">
           <div><svg class="ic"><use href="#i-doc"/></svg><div><b>2 conference papers</b><span>ML paper presented at ICISET 2026</span></div></div>
@@ -272,15 +289,15 @@
   <section id="research">
     <div class="wrap reveal">
       <div class="sec-head">
-        <p class="sec-label"><span class="n mono">02</span>Research &amp; Projects</p>
-        <h2>Research &amp; projects</h2>
-        <p class="sec-sub">Two co-authored conference papers spanning applied machine learning and embedded systems, and a web app I built.</p>
+        <p class="sec-label"><span class="n mono">02</span>Research</p>
+        <h2>Published work</h2>
+        <p class="sec-sub">Two co-authored conference papers spanning applied machine learning and embedded systems.</p>
       </div>
       <div class="cards">
         <article class="card">
           <div class="meta"><span class="badge">Machine Learning</span><span class="badge">Presented · ICISET 2026</span><span class="num mono">Paper 01</span></div>
           <h3>A Machine Learning Approach for Phishing Website Detection with Comprehensive Multi-Method Feature Selection</h3>
-          <p>A classification pipeline that separates phishing websites from legitimate ones. Presented at ICISET 2026 (IIUC, Nov 8–10, 2026; technical co-sponsor: IEEE Bangladesh Section), Paper ID 328.</p>
+          <p>A classification pipeline that separates phishing websites from legitimate ones. Co-authored with three others and presented at ICISET 2026 (IIUC, Nov 8–10, 2026; technical co-sponsor: IEEE Bangladesh Section), Paper ID 328.</p>
           <ul>
             <li>Covered data preparation, feature selection, model training and evaluation</li>
             <li>Compared multiple feature-selection methods side by side to identify the most informative website features</li>
@@ -303,22 +320,41 @@
           <div class="chips"><span class="chip">ESP32</span><span class="chip">Embedded Systems</span><span class="chip">IoT</span><span class="chip">Data Capture</span></div>
           <!-- Add the paper link when available -->
         </article>
-        <article class="card">
-          <div class="meta"><span class="badge">Web App</span><span class="badge">Personal Project</span><span class="num mono">Project 01</span></div>
-          <h3>LifeVault: a private document expiry tracker</h3>
-          <p>A browser-only app that tracks personal documents and expiry dates, reminds before renewals, and keeps encrypted scans and backups. No server and no accounts.</p>
-          <ul>
-            <li>Encrypts records and files on the device with a PIN, using PBKDF2 and AES-GCM, with a lock screen and auto-lock</li>
-            <li>Offline-capable PWA with encrypted backups, restore, and emergency packs for family</li>
-            <li>Built in English and Bangla, with automated tests for the expiry rules and the encryption</li>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section id="projects">
+    <div class="wrap reveal">
+      <div class="sec-head">
+        <p class="sec-label"><span class="n mono">03</span>Projects</p>
+        <h2>Things I've built</h2>
+        <p class="sec-sub">Apps I designed and built myself, shipped as live sites you can open right now.</p>
+      </div>
+      <article class="project">
+        <div class="project-copy">
+          <p class="project-kicker mono">Progressive web app · Privacy-first</p>
+          <h3 class="project-title">LifeVault</h3>
+          <p>A browser-only tracker for the documents that expire on you: passport, national ID, driving licence, insurance, vehicle papers and bills. It counts down each expiry date, reminds you early, and keeps scanned copies on your device, encrypted with your PIN.</p>
+          <ul class="pts">
+            <li>No server, no account and no tracking. Data stays in the browser's IndexedDB</li>
+            <li>PIN lock: PBKDF2-SHA-256 (310,000 iterations) derives an AES-GCM 256-bit key</li>
+            <li>Reminders, optional browser notifications and .ics calendar export</li>
+            <li>Encrypted .lvault backups, family emergency packs, offline use through a service worker, English and Bangla UI</li>
           </ul>
-          <div class="chips"><span class="chip">Vanilla JavaScript</span><span class="chip">IndexedDB</span><span class="chip">Web Crypto</span><span class="chip">Service Worker</span><span class="chip">PWA</span></div>
-          <div class="btn-row" style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+          <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Vanilla JS</span><span class="chip">IndexedDB · Dexie.js</span><span class="chip">Web Crypto</span><span class="chip">Service Worker</span></div>
+          <div class="cta project-links">
             <a class="btn primary" href="https://farhana8989.github.io/lifevault/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-globe"/></svg>Live demo</a>
             <a class="btn" href="https://github.com/Farhana8989/lifevault" target="_blank" rel="noopener"><svg class="ic"><use href="#i-code"/></svg>Source code</a>
           </div>
-        </article>
-      </div>
+        </div>
+        <div class="shots">
+          <figure class="wide"><img src="assets/lifevault/desktop-dashboard.jpg" alt="LifeVault dashboard on desktop showing expired and due-soon documents" loading="lazy" width="1229" height="584"><figcaption>Dashboard on desktop</figcaption></figure>
+          <figure><img src="assets/lifevault/phone-dashboard.jpg" alt="LifeVault phone dashboard with a reminder banner" loading="lazy" width="1229" height="584"><figcaption>Reminders on mobile</figcaption></figure>
+          <figure><img src="assets/lifevault/phone-passport-detail.jpg" alt="LifeVault passport detail with an attached scan" loading="lazy" width="1229" height="584"><figcaption>Passport with scan attached</figcaption></figure>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -326,7 +362,7 @@
   <section id="skills" class="alt">
     <div class="wrap reveal">
       <div class="sec-head">
-        <p class="sec-label"><span class="n mono">03</span>Skills</p>
+        <p class="sec-label"><span class="n mono">04</span>Skills</p>
         <h2>Technical toolkit</h2>
       </div>
       <div class="skills">
@@ -344,7 +380,7 @@
   <section id="experience">
     <div class="wrap reveal">
       <div class="sec-head">
-        <p class="sec-label"><span class="n mono">04</span>Experience</p>
+        <p class="sec-label"><span class="n mono">05</span>Experience</p>
         <h2>Training &amp; leadership</h2>
       </div>
       <div class="timeline">
@@ -371,7 +407,7 @@
   <section id="education" class="alt">
     <div class="wrap reveal">
       <div class="sec-head">
-        <p class="sec-label"><span class="n mono">05</span>Education &amp; Certifications</p>
+        <p class="sec-label"><span class="n mono">06</span>Education &amp; Certifications</p>
         <h2>Learning path</h2>
       </div>
       <div class="edu">
@@ -403,9 +439,9 @@
   <section id="contact">
     <div class="wrap reveal">
       <div class="contact-box">
-        <p class="sec-label" style="justify-content:center"><span class="n mono">06</span>Contact</p>
+        <p class="sec-label" style="justify-content:center"><span class="n mono">07</span>Contact</p>
         <h2>Let's build something together</h2>
-        <p>I'm open to entry-level roles, internships and remote contracts in machine learning, data science and AI, and always happy to talk about ML research, AI evaluation or IoT.</p>
+        <p>Open to remote ML engineering contracts in model evaluation and data &amp; feature engineering, as well as entry-level roles and internships. Always happy to talk about ML research, AI evaluation or IoT.</p>
         <div class="cta">
           <a class="btn primary" href="mailto:nusratfarhana358@gmail.com"><svg class="ic"><use href="#i-mail"/></svg>nusratfarhana358@gmail.com</a>
           <a class="btn" href="https://www.linkedin.com/in/farhana-akter-nusrat" target="_blank" rel="noopener"><svg class="ic"><use href="#i-in"/></svg>LinkedIn</a>
@@ -443,7 +479,6 @@
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('theme', next); } catch (e) {}
       sync();
-      if (window.__redraw) window.__redraw();
     });
   })();
 
@@ -469,32 +504,6 @@
     document.querySelectorAll('section[id]').forEach(function (s) { io.observe(s); });
   })();
 
-  // ---- Hero network background ----
-  (function () {
-    var c = document.getElementById('net'); if (!c) return;
-    var ctx = c.getContext('2d'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, W, H, pts = [];
-    function size() {
-      var r = c.getBoundingClientRect(), d = window.devicePixelRatio || 1;
-      W = r.width; H = r.height; c.width = W * d; c.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
-      var n = Math.min(55, Math.floor(W * H / 17000));
-      pts = Array.from({ length: n }, function () { return { x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3 }; });
-    }
-    function frame(move) {
-      ctx.clearRect(0, 0, W, H);
-      var col = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#7c8cff';
-      if (move) pts.forEach(function (p) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; });
-      ctx.strokeStyle = col; ctx.fillStyle = col;
-      for (var i = 0; i < pts.length; i++) for (var j = i + 1; j < pts.length; j++) {
-        var a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (d < 130) { ctx.globalAlpha = (1 - d / 130) * .3; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
-      }
-      ctx.globalAlpha = .65; pts.forEach(function (p) { ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, Math.PI * 2); ctx.fill(); }); ctx.globalAlpha = 1;
-    }
-    window.__redraw = function () { frame(false); };
-    size(); addEventListener('resize', function () { size(); frame(false); });
-    if (reduce) { frame(false); return; }
-    (function loop() { frame(true); requestAnimationFrame(loop); })();
-  })();
 </script>
 </body>
 </html>
