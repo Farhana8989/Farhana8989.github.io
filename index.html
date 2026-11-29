@@ -48,10 +48,13 @@
   .links a:hover{color:var(--text);background:var(--accent-soft)}
   .links a.active{color:var(--text)}
   .links a.active::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:2px;background:var(--accent)}
-  .toggle{margin-left:8px;position:relative;width:58px;height:30px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;padding:0;color:var(--muted)}
-  .toggle .knob{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:#fff;transition:transform .3s ease}
+  .toggle{margin-left:10px;position:relative;width:64px;height:34px;border-radius:999px;border:1px solid var(--line);background:linear-gradient(90deg,#1b2446,#0e1328);cursor:pointer;padding:0;color:var(--muted);transition:background .4s ease,border-color .3s ease}
+  :root[data-theme="light"] .toggle{background:linear-gradient(90deg,#dbeafe,#fde9b4)}
+  .toggle .track{position:absolute;top:50%;width:14px;height:14px;transform:translateY(-50%);color:var(--faint);opacity:.7}
+  .toggle .track.l{left:9px} .toggle .track.r{right:9px}
+  .toggle .knob{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.28);display:grid;place-items:center;color:#fff;transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .4s ease}
   .toggle .knob svg{width:13px;height:13px}
-  :root[data-theme="light"] .toggle .knob{transform:translateX(28px)}
+  :root[data-theme="light"] .toggle .knob{transform:translateX(30px);background:#f59e0b}
   .toggle .sun{display:none} :root[data-theme="light"] .toggle .sun{display:block} :root[data-theme="light"] .toggle .moon{display:none}
   .toggle:focus-visible,.btn:focus-visible,.links a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   @media (max-width:780px){.links a.hide-sm{display:none}}
@@ -184,6 +187,54 @@
   .shots figcaption{font-size:.8rem;color:var(--faint);margin-top:7px}
   @media (max-width:860px){.project{grid-template-columns:1fr;padding:24px}}
 
+  /* ---------- Layout refresh: papers, projects, skills, learning path ---------- */
+  .papers{border-top:1px solid var(--line)}
+  .papers .card{display:block;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:30px 0;box-shadow:none}
+  .papers .card:hover{transform:none;box-shadow:none;border-color:var(--line)}
+  .papers .card h3{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:1.3rem}
+  .papers .card ul{margin-bottom:18px}
+
+  .project{display:block;padding:34px}
+  .project-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+  .project-head .project-links{margin-top:0}
+  .project-body{display:grid;grid-template-columns:1fr 1.3fr;gap:40px;align-items:center}
+  .project-body>*{min-width:0}
+  .browser{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);box-shadow:var(--shadow)}
+  .browser .bar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:var(--surface-2);border-bottom:1px solid var(--line)}
+  .browser .bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+  .browser .url{margin-left:10px;font-size:.72rem;color:var(--faint);background:var(--bg);padding:3px 10px;border-radius:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .browser img{display:block;width:100%;height:auto}
+  .thumbs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+  .thumbs figure{margin:0;overflow:hidden;border-radius:12px;border:1px solid var(--line)}
+  .thumbs img{display:block;width:100%;height:auto;transition:transform .6s ease}
+  .thumbs figure:hover img{transform:scale(1.03)}
+  .thumbs figcaption{font-size:.8rem;color:var(--faint);padding:8px 12px;background:var(--surface-2)}
+  @media (max-width:860px){.project-body{grid-template-columns:1fr}}
+  @media (max-width:560px){.thumbs{grid-template-columns:1fr}}
+
+  .stack{border-top:1px solid var(--line)}
+  .stack-row{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .stack-label{font-size:.78rem;letter-spacing:.8px;text-transform:uppercase;color:var(--accent)}
+  .stack-items{display:flex;flex-wrap:wrap;gap:8px 0;font-weight:500}
+  .stack-items span{padding:0 16px;border-left:1px solid var(--line)}
+  .stack-items span:first-child{padding-left:0;border-left:0}
+  @media (max-width:640px){.stack-row{grid-template-columns:1fr;gap:8px}}
+
+  .learn{display:grid;grid-template-columns:1fr 1.2fr;gap:56px}
+  .learn>*{min-width:0}
+  .learn-h{font-size:.95rem;color:var(--muted);font-weight:600;margin:0 0 16px;display:flex;align-items:center;gap:8px}
+  .learn-h svg{color:var(--accent)}
+  .steps,.certs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .step{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .step b,.certs b{display:block;font-weight:600}
+  .step>div>span,.certs li>div>span{display:block;color:var(--muted);font-size:.9rem}
+  .step .step-when{color:var(--accent);font-size:.78rem;padding-top:3px}
+  .grade{display:inline-block;margin-top:8px;font-style:normal;font-size:.78rem;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+  .certs li{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .certs .kind{font-size:.72rem;color:var(--faint);letter-spacing:.5px;padding-top:4px;text-transform:uppercase}
+  @media (max-width:860px){.learn{grid-template-columns:1fr;gap:40px}}
+  @media (max-width:520px){.step,.certs li{grid-template-columns:1fr;gap:4px}}
+
   /* ---------- Motion ---------- */
   @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
   @keyframes rvIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
@@ -252,6 +303,8 @@
       <a href="#experience" class="hide-sm">Experience</a>
       <a href="#contact">Contact</a>
       <button class="toggle" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch theme">
+        <svg class="ic track l" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="ic track r" aria-hidden="true"><use href="#i-sun"/></svg>
         <span class="knob">
           <svg class="ic moon" aria-hidden="true"><use href="#i-moon"/></svg>
           <svg class="ic sun" aria-hidden="true"><use href="#i-sun"/></svg>
@@ -323,7 +376,7 @@
         <h2>Published work</h2>
         <p class="sec-sub">Two co-authored conference papers spanning applied machine learning and embedded systems.</p>
       </div>
-      <div class="cards">
+      <div class="papers">
         <article class="card">
           <div class="meta"><span class="badge">Machine Learning</span><span class="badge">Presented · ICISET 2026</span><span class="num mono">Paper 01</span></div>
           <h3>A Machine Learning Approach for Phishing Website Detection with Comprehensive Multi-Method Feature Selection</h3>
@@ -363,24 +416,33 @@
         <p class="sec-sub">Apps I designed and built myself, shipped as live sites you can open right now.</p>
       </div>
       <article class="project">
-        <div class="project-copy">
-          <p class="project-kicker mono">Progressive web app · Privacy-first</p>
-          <h3 class="project-title">LifeVault</h3>
-          <p>A browser-only tracker for the documents that expire on you: passport, national ID, driving licence, insurance, vehicle papers and bills. It counts down each expiry date, reminds you early, and keeps scanned copies on your device, encrypted with your PIN.</p>
-          <ul class="pts">
-            <li>No server, no account and no tracking. Data stays in the browser's IndexedDB</li>
-            <li>PIN lock: PBKDF2-SHA-256 (310,000 iterations) derives an AES-GCM 256-bit key</li>
-            <li>Reminders, optional browser notifications and .ics calendar export</li>
-            <li>Encrypted .lvault backups, family emergency packs, offline use through a service worker, English and Bangla UI</li>
-          </ul>
-          <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Vanilla JS</span><span class="chip">IndexedDB · Dexie.js</span><span class="chip">Web Crypto</span><span class="chip">Service Worker</span></div>
+        <div class="project-head">
+          <div>
+            <p class="project-kicker mono">Progressive web app · Privacy-first</p>
+            <h3 class="project-title">LifeVault</h3>
+          </div>
           <div class="cta project-links">
             <a class="btn primary" href="https://farhana8989.github.io/lifevault/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-globe"/></svg>Live demo</a>
             <a class="btn" href="https://github.com/Farhana8989/lifevault" target="_blank" rel="noopener"><svg class="ic"><use href="#i-code"/></svg>Source code</a>
           </div>
         </div>
-        <div class="shots">
-          <figure class="wide"><img src="assets/lifevault/desktop-dashboard.jpg" alt="LifeVault dashboard on desktop showing expired and due-soon documents" loading="lazy" width="1229" height="584"><figcaption>Dashboard on desktop</figcaption></figure>
+        <div class="project-body">
+          <div class="project-copy">
+            <p>A browser-only tracker for the documents that expire on you: passport, national ID, driving licence, insurance, vehicle papers and bills. It counts down each expiry date, reminds you early, and keeps scanned copies on your device, encrypted with your PIN.</p>
+            <ul class="pts">
+              <li>No server, no account and no tracking. Data stays in the browser's IndexedDB</li>
+              <li>PIN lock: PBKDF2-SHA-256 (310,000 iterations) derives an AES-GCM 256-bit key</li>
+              <li>Reminders, optional browser notifications and .ics calendar export</li>
+              <li>Encrypted .lvault backups, family emergency packs, offline use through a service worker, English and Bangla UI</li>
+            </ul>
+            <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Vanilla JS</span><span class="chip">IndexedDB · Dexie.js</span><span class="chip">Web Crypto</span><span class="chip">Service Worker</span></div>
+          </div>
+          <figure class="browser">
+            <div class="bar"><i></i><i></i><i></i><span class="url mono">farhana8989.github.io/lifevault</span></div>
+            <img src="assets/lifevault/desktop-dashboard.jpg" alt="LifeVault dashboard on desktop showing expired and due-soon documents" loading="lazy" width="1229" height="584">
+          </figure>
+        </div>
+        <div class="thumbs">
           <figure><img src="assets/lifevault/phone-dashboard.jpg" alt="LifeVault phone dashboard with a reminder banner" loading="lazy" width="1229" height="584"><figcaption>Reminders on mobile</figcaption></figure>
           <figure><img src="assets/lifevault/phone-passport-detail.jpg" alt="LifeVault passport detail with an attached scan" loading="lazy" width="1229" height="584"><figcaption>Passport with scan attached</figcaption></figure>
         </div>
@@ -395,13 +457,13 @@
         <p class="sec-label"><span class="n mono">04</span>Skills</p>
         <h2>Technical toolkit</h2>
       </div>
-      <div class="skills">
-        <div class="skill-group"><h3><svg class="ic"><use href="#i-brain"/></svg>Machine Learning</h3><div class="chips"><span class="chip">Classification</span><span class="chip">Feature Selection</span><span class="chip">Feature Engineering</span><span class="chip">Model Evaluation</span><span class="chip">Data Analysis</span></div></div>
-        <div class="skill-group"><h3><svg class="ic"><use href="#i-code"/></svg>Programming</h3><div class="chips"><span class="chip">Python</span><span class="chip">MATLAB</span><span class="chip">Angular</span></div></div>
-        <div class="skill-group"><h3><svg class="ic"><use href="#i-chip"/></svg>IoT &amp; Embedded</h3><div class="chips"><span class="chip">ESP32</span><span class="chip">Arduino</span><span class="chip">Embedded Systems</span><span class="chip">Internet of Things</span></div></div>
-        <div class="skill-group"><h3><svg class="ic"><use href="#i-net"/></svg>Networking</h3><div class="chips"><span class="chip">Cisco Networking</span></div></div>
-        <div class="skill-group"><h3><svg class="ic"><use href="#i-chart"/></svg>Productivity</h3><div class="chips"><span class="chip">Microsoft Excel</span><span class="chip">Microsoft Word</span><span class="chip">Microsoft PowerPoint</span></div></div>
-        <div class="skill-group"><h3><svg class="ic"><use href="#i-users"/></svg>Professional</h3><div class="chips"><span class="chip">Research &amp; Data Collection</span><span class="chip">Technical Writing</span><span class="chip">Problem Solving</span><span class="chip">Teamwork</span><span class="chip">Leadership</span></div></div>
+      <div class="stack">
+        <div class="stack-row"><span class="stack-label mono">Machine learning</span><div class="stack-items"><span>Classification</span><span>Feature selection</span><span>Feature engineering</span><span>Model evaluation</span><span>Data analysis</span></div></div>
+        <div class="stack-row"><span class="stack-label mono">Programming</span><div class="stack-items"><span>Python</span><span>MATLAB</span><span>Angular</span></div></div>
+        <div class="stack-row"><span class="stack-label mono">IoT &amp; embedded</span><div class="stack-items"><span>ESP32</span><span>Arduino</span><span>Embedded systems</span><span>Internet of Things</span></div></div>
+        <div class="stack-row"><span class="stack-label mono">Networking</span><div class="stack-items"><span>Cisco networking</span></div></div>
+        <div class="stack-row"><span class="stack-label mono">Productivity</span><div class="stack-items"><span>Microsoft Excel</span><span>Microsoft Word</span><span>Microsoft PowerPoint</span></div></div>
+        <div class="stack-row"><span class="stack-label mono">Professional</span><div class="stack-items"><span>Research &amp; data collection</span><span>Technical writing</span><span>Problem solving</span><span>Teamwork</span><span>Leadership</span></div></div>
       </div>
     </div>
   </section>
@@ -440,25 +502,35 @@
         <p class="sec-label"><span class="n mono">06</span>Education &amp; Certifications</p>
         <h2>Learning path</h2>
       </div>
-      <div class="edu">
-        <div>
-          <h3><svg class="ic"><use href="#i-cap"/></svg>Education</h3>
-          <ul class="list">
-            <li><b>B.Sc. in Computer and Communication Engineering</b><span>International Islamic University Chittagong · 2022 – 2026 · CGPA 3.38 / 4.00</span></li>
-            <li><b>H.S.C. (Science)</b><span>Imam Gazzali Degree College · GPA 4.58 / 5.00</span></li>
-            <li><b>S.S.C. (Science)</b><span>Chittagong Power Station High School · GPA 4.50 / 5.00</span></li>
-          </ul>
+      <div class="learn">
+        <div class="learn-col">
+          <h3 class="learn-h"><svg class="ic"><use href="#i-cap"/></svg>Education</h3>
+          <ol class="steps">
+            <li class="step">
+              <span class="step-when mono">2022 – 2026</span>
+              <div><b>B.Sc. in Computer and Communication Engineering</b><span>International Islamic University Chittagong</span><em class="grade mono">CGPA 3.38 / 4.00</em></div>
+            </li>
+            <li class="step">
+              <span class="step-when mono">Higher secondary</span>
+              <div><b>H.S.C. (Science)</b><span>Imam Gazzali Degree College</span><em class="grade mono">GPA 4.58 / 5.00</em></div>
+            </li>
+            <li class="step">
+              <span class="step-when mono">Secondary</span>
+              <div><b>S.S.C. (Science)</b><span>Chittagong Power Station High School</span><em class="grade mono">GPA 4.50 / 5.00</em></div>
+            </li>
+          </ol>
         </div>
-        <div>
-          <h3><svg class="ic"><use href="#i-award"/></svg>Certifications &amp; workshops</h3>
-          <ul class="list">
-            <li><b><a href="ICISET2026_Presentation_Certificate.pdf" target="_blank" rel="noopener">Certificate of Presentation, ICISET 2026</a></b><span>International Islamic University Chittagong · Nov 2026 · ML phishing detection paper</span></li>
-            <li><b>IoT Training Program</b><span>mPair Technologies Ltd. · Apr 2025</span></li>
-            <li><b>Programming with Python: Hands-on for Beginners</b><span>IEEE IIUC Student Branch</span></li>
-            <li><b>Engineering Mindset: Crafting Impactful Research</b><span>Research workshop</span></li>
-            <li><b>Game Development Workshop</b><span>IEEE IIUC Student Branch · Aug 2022</span></li>
-            <li><b>Video Editing Workshop</b><span>CCE Club, IIUC</span></li>
-            <li><b>Conferences &amp; competitions</b><span>ICISET 2026 (presenter) · ICISET 2022 (participant) · Inter-University Idea Generation Competition, Tech Fest 2025</span></li>
+        <div class="learn-col">
+          <h3 class="learn-h"><svg class="ic"><use href="#i-award"/></svg>Certifications &amp; workshops</h3>
+          <ul class="certs">
+            <li><span class="kind mono">Certificate</span><div><b><a href="ICISET2026_Presentation_Certificate.pdf" target="_blank" rel="noopener">Certificate of Presentation, ICISET 2026</a></b><span>IIUC · Nov 2026 · ML phishing detection paper</span></div></li>
+            <li><span class="kind mono">Training</span><div><b>IoT Training Program</b><span>mPair Technologies Ltd. · Apr 2025</span></div></li>
+            <li><span class="kind mono">Workshop</span><div><b>Programming with Python: Hands-on for Beginners</b><span>IEEE IIUC Student Branch</span></div></li>
+            <li><span class="kind mono">Workshop</span><div><b>Engineering Mindset: Crafting Impactful Research</b><span>Research workshop</span></div></li>
+            <li><span class="kind mono">Workshop</span><div><b>Game Development Workshop</b><span>IEEE IIUC Student Branch · Aug 2022</span></div></li>
+            <li><span class="kind mono">Workshop</span><div><b>Video Editing Workshop</b><span>CCE Club, IIUC</span></div></li>
+            <li><span class="kind mono">Conference</span><div><b>ICISET 2022 International Conference</b><span>Participant</span></div></li>
+            <li><span class="kind mono">Competition</span><div><b>Inter-University Idea Generation Competition</b><span>Tech Fest 2025</span></div></li>
           </ul>
         </div>
       </div>
