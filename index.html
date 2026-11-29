@@ -16,7 +16,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
   /* ---------- Theme tokens (dark is default) ---------- */
   :root, :root[data-theme="dark"]{
@@ -32,7 +32,7 @@
 
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;overflow-x:clip}
-  body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip;transition:background-color .3s ease,color .3s ease}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Hanken Grotesk","Segoe UI",Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip;transition:background-color .3s ease,color .3s ease}
   a{color:var(--accent);text-decoration:none}
   .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
   .ic{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -165,13 +165,13 @@
   footer .social a:hover{color:var(--text);border-color:var(--accent)}
 
   h1,h2,h3,p,li{overflow-wrap:break-word}
-  h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+  h1,h2{font-family:"Fraunces",Georgia,serif;font-weight:400}
 
   /* ---------- Projects ---------- */
   .project{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:36px;box-shadow:var(--shadow)}
   .project>*{min-width:0}
   .project-kicker{font-size:.78rem;letter-spacing:.8px;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
-  .project-title{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(2.6rem,5vw,3.4rem);line-height:1;margin:0 0 14px}
+  .project-title{font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:clamp(2.6rem,5vw,3.4rem);line-height:1;margin:0 0 14px}
   .project-copy>p{color:var(--muted);margin:0 0 16px}
   .pts{list-style:none;margin:0 0 18px;padding:0;color:var(--muted)}
   .pts li{position:relative;padding-left:20px;margin:8px 0}
@@ -183,6 +183,35 @@
   .shots img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
   .shots figcaption{font-size:.8rem;color:var(--faint);margin-top:7px}
   @media (max-width:860px){.project{grid-template-columns:1fr;padding:24px}}
+
+  /* ---------- Motion ---------- */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @keyframes rvIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @keyframes shine{from{background-position:0 center}to{background-position:200% center}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.45)}70%,100%{box-shadow:0 0 0 8px rgba(52,211,153,0)}}
+  .hero .status{animation:fadeUp .7s .05s backwards}
+  .hero .hello{animation:fadeUp .7s .12s backwards}
+  .hero h1{animation:fadeUp .8s .2s backwards}
+  .hero .role{background-size:200% auto;animation:fadeUp .8s .3s backwards,shine 9s linear infinite}
+  .hero .lead{animation:fadeUp .8s .4s backwards}
+  .hero .cta{animation:fadeUp .8s .5s backwards}
+  .hero .profile{animation:fadeUp .9s .35s backwards,float 7s ease-in-out 1.3s infinite}
+  .dot{animation:pulse 2.2s infinite}
+  .rv:not(.rv-in){opacity:0}
+  .rv.rv-in{animation:rvIn .7s var(--d,0s) backwards}
+  .progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transform-origin:0 50%;transform:scaleX(0);transition:transform .1s linear}
+  .btn svg{transition:transform .25s ease}
+  .btn:hover svg{transform:translateX(3px)}
+  .chip{transition:border-color .2s,transform .2s}
+  .chip:hover{transform:translateY(-1px);border-color:var(--accent)}
+  .shots figure{overflow:hidden;border-radius:12px}
+  .shots img{transition:transform .6s ease}
+  .shots figure:hover img{transform:scale(1.03)}
+  .brand .logo,.avatar{position:relative;overflow:hidden;box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--accent)}
+  .logo>span,.avatar>span{position:relative}
+  .brand .logo img,.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  @media (prefers-reduced-motion: reduce){.rv,.rv:not(.rv-in),.hero *,.dot,.progress{animation:none!important;opacity:1!important;transform:none!important}}
   .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}*{transition:none!important}}
@@ -212,8 +241,9 @@
 </svg>
 
 <header class="nav">
+  <div class="progress" aria-hidden="true"></div>
   <div class="wrap">
-    <a class="brand" href="#top"><span class="logo">FA</span>Farhana Akter</a>
+    <a class="brand" href="#top"><span class="logo"><span>FA</span><img src="assets/avatar.jpg" alt="" onerror="this.remove()"></span>Farhana Akter</a>
     <nav class="links" aria-label="Main">
       <a href="#about" class="hide-sm">About</a>
       <a href="#research">Research</a>
@@ -249,7 +279,7 @@
       </div>
       <aside class="profile" aria-label="Profile summary">
         <div class="profile-top">
-          <div class="avatar">FA</div>
+          <div class="avatar"><span>FA</span><img src="assets/avatar.jpg" alt="Farhana Akter" onerror="this.remove()"></div>
           <div><b>Farhana Akter</b><span>Machine Learning Engineer</span></div>
         </div>
         <div class="kv">
@@ -464,6 +494,29 @@
 
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // ---- Scroll progress + staggered reveal ----
+  (function () {
+    var bar = document.querySelector('.progress');
+    function upd() {
+      if (!bar) return;
+      var h = document.documentElement, max = (h.scrollHeight - h.clientHeight) || 1;
+      bar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, h.scrollTop / max)) + ')';
+    }
+    addEventListener('scroll', upd, { passive: true }); upd();
+
+    var els = [].slice.call(document.querySelectorAll('.card, .skill-group, .tl-item, .list li, .focus-item, .project, .contact-box'));
+    els.forEach(function (el) {
+      var i = [].indexOf.call(el.parentElement.children, el) % 4;
+      el.classList.add('rv');
+      el.style.setProperty('--d', (i * 0.09) + 's');
+    });
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('rv-in'); }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('rv-in'); io.unobserve(e.target); } });
+    }, { threshold: .12 });
+    els.forEach(function (e) { io.observe(e); });
+  })();
 
   // ---- Theme switch (dark default, remembered per visitor) ----
   (function () {
