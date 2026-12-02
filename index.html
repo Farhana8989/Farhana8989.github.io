@@ -236,7 +236,7 @@
   @media (max-width:520px){.step,.certs li{grid-template-columns:1fr;gap:4px}}
 
   /* ---------- Project card + details dialog ---------- */
-  .proj-grid{max-width:860px}
+  .proj-grid{max-width:860px;display:grid;gap:22px}
   .proj-card{display:grid;grid-template-columns:260px 1fr;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
   .proj-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:var(--shadow)}
   .proj-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -436,9 +436,32 @@
       <div class="sec-head">
         <p class="sec-label"><span class="n mono">03</span>Projects</p>
         <h2>Things I've built</h2>
-        <p class="sec-sub">Apps I designed and built myself, shipped as live sites you can open right now.</p>
+        <p class="sec-sub">Things I designed and built end to end: a machine learning system and a live web app.</p>
       </div>
       <div class="proj-grid">
+        <article class="proj-card" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="rxDialog">
+          <div class="proj-thumb"><img src="assets/rxreader/annotated.jpg" alt="Rx Reader BD reading a handwritten prescription, medicines boxed in green" loading="lazy" width="706" height="438"></div>
+          <div class="proj-info">
+            <div class="proj-top">
+              <span class="project-kicker mono">Machine learning · OCR · Healthcare</span>
+              <span class="proj-open mono">Details →</span>
+            </div>
+            <h3 class="proj-title">Rx Reader BD</h3>
+            <p class="proj-sum">Reads handwritten prescriptions from Bangladesh and flags dangerous drug combinations, and says "not sure" instead of guessing.</p>
+            <ul class="proj-feats">
+              <li>TrOCR handwriting OCR</li>
+              <li>13,900 BD brands</li>
+              <li>20/20 dangerous pairs caught</li>
+            </ul>
+            <div class="proj-foot">
+              <span class="proj-stack mono">Python · PyTorch · Transformers · OpenCV · Gradio</span>
+              <div class="proj-links">
+                <a href="https://github.com/Farhana8989/rx-reader-bd" target="_blank" rel="noopener" data-stop>Code ↗</a>
+                <a href="https://github.com/Farhana8989/rx-reader-bd/blob/main/docs/WRITEUP.md" target="_blank" rel="noopener" data-stop>Write-up</a>
+              </div>
+            </div>
+          </div>
+        </article>
         <article class="proj-card" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="projDialog">
           <div class="proj-thumb"><img src="assets/lifevault/desktop-dashboard.jpg" alt="LifeVault dashboard" loading="lazy" width="1229" height="584"></div>
           <div class="proj-info">
@@ -463,6 +486,34 @@
           </div>
         </article>
       </div>
+
+      <dialog id="rxDialog" class="proj-dialog" aria-labelledby="rx-title">
+        <div class="pd-wrap">
+          <button class="pd-close" type="button" aria-label="Close details">×</button>
+          <p class="project-kicker mono">Machine learning · OCR · Safety-first design</p>
+          <h3 class="project-title" id="rx-title">Rx Reader BD</h3>
+          <p>A phone photo of a handwritten prescription goes in. Out come the medicines it names, matched to real Bangladeshi brands, with warnings for risky drug–drug interactions. Its core rule is that a wrong medicine is worse than no answer, so it says "not sure" instead of guessing.</p>
+          <ul class="pts">
+            <li>Pipeline: photo clean-up and deskew, OpenCV word detection, TrOCR top-5 readings, fuzzy matching against about 13,900 brands, calibrated confidence, interaction check against DDInter</li>
+            <li>Data work: found the 5 DDInter files missing from its download page (170k to 235k drug pairs) and linked 83.7% of Bangladeshi drug products to it</li>
+            <li>Safety: a fuzzy matcher that can't turn "vitamin C" into "vitamin E"; "data unavailable" is never shown as "safe"; a second reader (Qwen2.5-VL or Claude) can confirm but never introduce a medicine; 20 of 20 known dangerous pairs caught</li>
+            <li>Results so far: CNN baseline 89.6% test accuracy (96.2% top-5) on 78 handwritten brands; TrOCR fine-tuning on GPU is next</li>
+          </ul>
+          <figure class="browser">
+            <div class="bar"><i></i><i></i><i></i><span class="url mono">Rx Reader BD · synthetic test prescription</span></div>
+            <img src="assets/rxreader/annotated.jpg" alt="Prescription page with Maclar, Simvatin, Napa and Domin boxed as medicines and tablet ignored" loading="lazy" width="706" height="438">
+          </figure>
+          <div class="thumbs">
+            <figure><img src="assets/rxreader/handwriting-samples.png" alt="Real handwritten medicine names from the training data" loading="lazy"><figcaption>Real handwriting from the dataset</figcaption></figure>
+            <figure><img src="assets/rxreader/confidence.png" alt="Reliability diagram and coverage versus accuracy curve" loading="lazy"><figcaption>Knowing when it isn't sure</figcaption></figure>
+          </div>
+          <div class="chips" style="margin-top:24px"><span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">TrOCR</span><span class="chip">EfficientNet</span><span class="chip">OpenCV</span><span class="chip">RapidFuzz</span><span class="chip">scikit-learn</span><span class="chip">Gradio · FastAPI</span></div>
+          <div class="cta proj-links">
+            <a class="btn primary" href="https://github.com/Farhana8989/rx-reader-bd" target="_blank" rel="noopener"><svg class="ic"><use href="#i-code"/></svg>Source code</a>
+            <a class="btn" href="https://github.com/Farhana8989/rx-reader-bd/blob/main/docs/WRITEUP.md" target="_blank" rel="noopener"><svg class="ic"><use href="#i-doc"/></svg>Read the write-up</a>
+          </div>
+        </div>
+      </dialog>
 
       <dialog id="projDialog" class="proj-dialog" aria-labelledby="pd-title">
         <div class="pd-wrap">
@@ -644,13 +695,15 @@
 
   // ---- Project details dialog (card click, Enter or Space opens it) ----
   (function () {
-    var card = document.querySelector('.proj-card'), dlg = document.getElementById('projDialog');
-    if (!card || !dlg || !dlg.showModal) return;
-    card.addEventListener('click', function (e) { if (!e.target.closest('[data-stop]')) dlg.showModal(); });
-    card.addEventListener('keydown', function (e) {
-      if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('[data-stop]')) { e.preventDefault(); dlg.showModal(); }
+    [].slice.call(document.querySelectorAll('.proj-card')).forEach(function (card) {
+      var dlg = document.getElementById(card.getAttribute('aria-controls'));
+      if (!dlg || !dlg.showModal) return;
+      card.addEventListener('click', function (e) { if (!e.target.closest('[data-stop]')) dlg.showModal(); });
+      card.addEventListener('keydown', function (e) {
+        if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('[data-stop]')) { e.preventDefault(); dlg.showModal(); }
+      });
+      dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('.pd-close')) dlg.close(); });
     });
-    dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('.pd-close')) dlg.close(); });
   })();
 
   // ---- Theme switch (dark default, remembered per visitor) ----
